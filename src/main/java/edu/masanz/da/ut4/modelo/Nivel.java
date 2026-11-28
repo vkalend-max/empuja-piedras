@@ -4,6 +4,7 @@ import edu.masanz.da.ut4.conf.Const;
 import edu.masanz.da.ut4.utilidades.Util;
 import edu.masanz.da.ut4.vista.consola.GUI;
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class Nivel {
@@ -74,10 +75,14 @@ public class Nivel {
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
+        if (contiene(fila, columna) && casilla.length() == 1 && casilla != null) {
+            // TODO: falta hacer algo mas???
+        }
     }
 
     public boolean contiene(int fila, int columna) {
-        return false;
+        return fila >= 0 && columna >= 0
+                && fila < getFilas() && columna < getColumnas();
     }
 
     public int getFilas() {
