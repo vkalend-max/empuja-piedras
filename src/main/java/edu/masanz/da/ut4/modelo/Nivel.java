@@ -4,6 +4,8 @@ import edu.masanz.da.ut4.conf.Const;
 import edu.masanz.da.ut4.utilidades.Util;
 import edu.masanz.da.ut4.vista.consola.GUI;
 
+import java.util.Scanner;
+
 public class Nivel {
 
     private String titulo;
@@ -38,6 +40,36 @@ public class Nivel {
     }
 
     public String obtenerCasilla(int fila, int columna) {
+        if (fila < 0 || columna < 0 || fila >= getFilas() || columna >= getColumnas()){
+            return null;
+        }
+        int filaActual = 0;
+        int columnaActual = 0;
+        for (int i = 0; i < nivelActual.length(); i++) {
+            if (nivelInicial.charAt(i) == '\n' ){
+                filaActual ++;
+                columnaActual = 0;
+            }else {
+                if (filaActual == fila  && columnaActual == columna) {
+                    if (nivelActual.charAt(i) == 'J') {
+                        return "J";
+                    }
+                    if (nivelActual.charAt(i) == 'D') {
+                        return "D";
+                    }
+                    if (nivelActual.charAt(i) == 'P') {
+                        return "P";
+                    }
+                    if (nivelActual.charAt(i) == '*') {
+                        return "*";
+                    }
+                    if (nivelActual.charAt(i) == '+') {
+                        return "+";
+                    }
+                }
+                columnaActual++;
+            }
+        }
         return null;
     }
 
@@ -49,15 +81,30 @@ public class Nivel {
     }
 
     public int getFilas() {
-        return 0;
+        int fila = 1;
+        for (int i = 0; i < nivelActual.length(); i++) {
+            if (nivelActual.charAt(i) == '\n'){
+                fila++;
+            }
+        }
+        return fila;
     }
 
     public int getColumnas() {
-        return 0;
+        int columna = 1;
+        for (int i = 0; i < nivelActual.length(); i++) {
+            columna++;
+        }
+        return columna;
     }
 
     public boolean estaTerminada() {
-        return false;
+        for (int i = 0; i < nivelActual.length(); i++) {
+            if (nivelActual.charAt(i) == 'P'){
+                return false;
+            }
+        }
+        return true;
     }
 
     public boolean mover(String accion) {
