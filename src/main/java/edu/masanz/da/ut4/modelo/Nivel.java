@@ -6,11 +6,27 @@ import edu.masanz.da.ut4.vista.consola.GUI;
 
 public class Nivel {
 
+    private String titulo;
+    private int numNivel;
+    private String nivelInicial;
+    private String nivelActual;
+    private Personaje personaje;
+
     public Nivel(String titulo, String nivel, int numNivel) {
+        this.titulo = titulo;
+        this.numNivel = numNivel;
+        this.nivelInicial = nivel;
+        this.nivelActual = nivel;
+
+        this.personaje = buscarPersonaje();
+        if (this.personaje == null){
+            throw new RuntimeException();
+        }
     }
 
     public Personaje buscarPersonaje() {
-        return null;
+
+        return personaje;
     }
 
     public String obtenerCasilla(int fila, int columna) {
