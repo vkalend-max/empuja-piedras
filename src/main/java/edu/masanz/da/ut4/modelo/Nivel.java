@@ -25,8 +25,16 @@ public class Nivel {
     }
 
     public Personaje buscarPersonaje() {
-
-        return personaje;
+        for (int i = 0; i < getFilas(); i++) {
+            for (int j = 0; j < getColumnas(); j++) {
+                String casilla = obtenerCasilla(i , j);
+                if (casilla.equals("J")){
+                    Personaje p1 = new Personaje(i , j);
+                    return p1;
+                }
+            }
+        }
+        return null;
     }
 
     public String obtenerCasilla(int fila, int columna) {
