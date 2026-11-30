@@ -1,11 +1,7 @@
 package edu.masanz.da.ut4.modelo;
 
-import edu.masanz.da.ut4.conf.Const;
 import edu.masanz.da.ut4.utilidades.Util;
 import edu.masanz.da.ut4.vista.consola.GUI;
-
-import java.util.Random;
-import java.util.Scanner;
 
 public class Nivel {
 
@@ -75,8 +71,26 @@ public class Nivel {
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
-        if (contiene(fila, columna) && casilla.length() == 1 && casilla != null) {
-            // TODO: falta hacer algo mas???
+        if (contiene(fila, columna) && casilla != null && casilla.length() == 1 ) {
+            int filaActual = 0;
+            int columnaActual = 0;
+            String nuevaNivel = "";
+
+            for (int i = 0; i < nivelActual.length(); i++) {
+                if (nivelActual.charAt(i) == '\n'){
+                    filaActual++;
+                    columnaActual = 0;
+                    nuevaNivel += "\n";
+                }else {
+                    if (filaActual == fila && columnaActual == columna){
+                        nuevaNivel += casilla;
+                    }else {
+                        nuevaNivel += nivelActual.charAt(i);
+                    }
+                    columnaActual++;
+                }
+            }
+            nivelActual = nuevaNivel;
         }
     }
 
@@ -113,30 +127,81 @@ public class Nivel {
     }
 
     public boolean mover(String accion) {
+        if (accion == null || estaTerminada()){
+            return false;
+        }
+        if (accion.equals("W") || accion.equals("A") || accion.equals("S") || accion.equals("D") ){
+            return true;
+        }
         return false;
     }
 
     public void mostrarMapa() {
+        GUI.nuevaLinea();
+        for (int i = 0; i < getFilas(); i++) {
+            for (int j = 0; j < getColumnas(); j++) {
+                GUI.mostrarCasilla(obtenerCasilla(i , j));
+            }
+            GUI.nuevaLinea();
+        }
     }
 
     public void gestionarAccion(String accion) {
+        if (accion.equals("0")){
+            return;
+        }
+        if (accion.equals("W") || accion.equals("D") || accion.equals("A") || accion.equals("S")){
+            if (mover(accion)){
+                GUI.mostrarMensaje("Posicion:" + personaje.getFila() + " , " + personaje.getColumna());
+            }
+        }else {
+            GUI.mostrarMensaje("Invalido");
+        }
     }
 
     public String getTitulo() {
-        return null;
+        return titulo;
     }
 
     public void reiniciar() {
+        nivelActual = nivelInicial;
+        int filaInicial = 0;
+        int columnaInicial = 0;
+
+        for (int i = 0; i < nivelActual.length(); i++) {
+            if (nivelActual.charAt(i) == '\n'){
+                filaInicial++;
+                columnaInicial = 0;
+            }else{
+                if (nivelActual.charAt(i) == 'J'){
+                    personaje.setColumna(columnaInicial);
+                    personaje.setFila(filaInicial);
+                    return;
+                }
+                columnaInicial++;
+            }
+        }
     }
 
     public void siguienteNivel() {
+        int siguiente = numNivel+1;
+        if ( siguiente > Util.getTotalNiveles() ){
+            siguiente = 1;
+        }
+        Nivel generado = Util.generarNivel(siguiente);
+        this.titulo = generado.titulo;
+        this.numNivel = generado.numNivel;
+        this.nivelActual = generado.nivelActual;
+        this.nivelInicial = generado.nivelInicial;
+        this.personaje = generado.personaje;
+
     }
 
     public int getNumNivel() {
-        return 0;
+        return numNivel;
     }
 
     public String getNivelInicial() {
-        return null;
+        return nivelInicial;
     }
 }
