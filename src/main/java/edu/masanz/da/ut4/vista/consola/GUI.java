@@ -18,15 +18,24 @@ public class GUI {
     }
 
     public static void mostrarCasilla(String simbolo) {
+        System.out.print("[" + simbolo + "]");
     }
 
     public static void nuevaLinea() {
+        System.out.println();
     }
 
     public static void mostrarMensaje(String mensaje) {
+        System.out.println(mensaje);
     }
 
     public static String pedirAccion() {
-        return null;
+        System.out.println("Introduce una acción:");
+        Scanner scanner = new Scanner(System.in);
+        String entrada = scanner.nextLine();
+        if (entrada.isBlank() || entrada == null){
+            return "0";
+        }
+        return entrada.trim().toUpperCase();
     }
 }
