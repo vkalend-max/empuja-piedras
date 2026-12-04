@@ -10,14 +10,14 @@ public class Util {
         if (n < 0 || n >= getTotalNiveles()){
             return null;
         }
-        String texto = Const.NIVELES;
-        int inucio =  0;
-
-        // TODO: falta cosas
-        return null;
+        String[] bloques = Const.NIVELES.split("\n\n");
+        String[] lineas = bloques[n].split("\n", 2);
+        String titulo = lineas[0];
+        String texto = lineas[1];
+        return new Nivel(titulo, texto, n);
     }
 
     public static int getTotalNiveles() {
-        return 0;
+        return Const.NIVELES.split("\n\n").length;
     }
 }
