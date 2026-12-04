@@ -20,6 +20,5 @@ public class MainConsola {
             nivel.gestionarAccion(accion);
             nivel.mostrarMapa();
         }
-        // TODO: provisional
     }
 }
