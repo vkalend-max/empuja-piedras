@@ -7,17 +7,36 @@ import edu.masanz.da.ut4.vista.consola.GUI;
 public class Util {
 
     public static Nivel generarNivel(int n) {
-        if (n < 0 || n >= getTotalNiveles()){
-            return null;
+        Nivel nivel = null;
+        int idxDesde = 0;
+        int idxHasta = Const.NIVELES.length();
+        String txtBloque = "";
+        if (n== 1){
+            idxHasta = Const.NIVELES.indexOf("---");
+            txtBloque = Const.NIVELES.substring(idxDesde, idxHasta);
+            String titulo = txtBloque.substring(txtBloque.indexOf('\n'));
+            String txtNivel = txtBloque.substring(txtBloque.indexOf('\n', txtBloque.length()));
+            nivel = new Nivel(titulo, txtNivel, n);
+        }else {
+            idxDesde = Const.NIVELES.indexOf("---");
+            idxHasta = Const.NIVELES.indexOf("---" , idxDesde + 3);
+            if (idxHasta == -1){
+                idxHasta = Const.NIVELES.length();
+            }
         }
-        String[] bloques = Const.NIVELES.split("\n\n");
-        String[] lineas = bloques[n].split("\n", 2);
-        String titulo = lineas[0];
-        String texto = lineas[1];
-        return new Nivel(titulo, texto, n);
+        return null;
     }
 
     public static int getTotalNiveles() {
-        return Const.NIVELES.split("\n\n").length;
+        int numNiveles = 0;
+        if (Const.NIVELES.isBlank()) {return 0;}
+        int idxSeparador = Const.NIVELES.indexOf("---");
+        if (idxSeparador == -1){return 1;}
+        numNiveles = 1;
+        while (idxSeparador != -1) {
+            idxSeparador = Const.NIVELES.indexOf("---", idxSeparador + 3);
+            numNiveles++;
+        }
+        return numNiveles;
     }
 }
