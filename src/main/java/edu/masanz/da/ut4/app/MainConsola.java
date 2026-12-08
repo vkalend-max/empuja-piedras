@@ -11,7 +11,7 @@ public class MainConsola {
         Nivel nivel = Util.generarNivel(1);
         GUI.mostrarMenu();
         nivel.mostrarMapa();
-
+        GUI.nuevaLinea();
         while (!nivel.estaTerminada()){
             String accion = GUI.pedirAccion();
             if (accion.equals("0")){

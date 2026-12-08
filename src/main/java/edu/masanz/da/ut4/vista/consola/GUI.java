@@ -9,7 +9,7 @@ public class GUI {
     }
 
     public static void mostrarMenu() {
-        System.out.println("Opciones disponibles:");
+        System.out.println("\nOpciones disponibles:");
         System.out.println("W. Mover arriba");
         System.out.println("A. Mover izquierda");
         System.out.println("S. Mover abajo");
@@ -30,7 +30,7 @@ public class GUI {
     }
 
     public static String pedirAccion() {
-        System.out.println("Introduce una acción:");
+        System.out.print("Introduce una acción:");
         Scanner scanner = new Scanner(System.in);
         String entrada = scanner.nextLine();
         if (entrada.isBlank() || entrada == null){

@@ -1,5 +1,6 @@
 package edu.masanz.da.ut4.modelo;
 
+import edu.masanz.da.ut4.conf.Const;
 import edu.masanz.da.ut4.utilidades.Util;
 import edu.masanz.da.ut4.vista.consola.GUI;
 
@@ -43,7 +44,7 @@ public class Nivel {
         int filaActual = 0;
         int columnaActual = 0;
         for (int i = 0; i < nivelActual.length(); i++) {
-            if (nivelInicial.charAt(i) == '\n' ){
+            if (nivelActual.charAt(i) == '\n' ){
                 filaActual ++;
                 columnaActual = 0;
             }else {
@@ -62,6 +63,9 @@ public class Nivel {
                     }
                     if (nivelActual.charAt(i) == '+') {
                         return "+";
+                    }
+                    if (nivelActual.charAt(i) == '.'){
+                        return ".";
                     }
                 }
                 columnaActual++;
@@ -100,7 +104,7 @@ public class Nivel {
     }
 
     public int getFilas() {
-        int fila = 1;
+        int fila = 0;
         for (int i = 0; i < nivelActual.length(); i++) {
             if (nivelActual.charAt(i) == '\n'){
                 fila++;
@@ -110,9 +114,10 @@ public class Nivel {
     }
 
     public int getColumnas() {
-        int columna = 1;
+        int columna = 0;
         for (int i = 0; i < nivelActual.length(); i++) {
-            columna++;
+            if (nivelActual.charAt(i) ==  '\n'){
+            columna++;}
         }
         return columna;
     }
@@ -127,15 +132,63 @@ public class Nivel {
     }
 
     public boolean mover(String accion) {
-        if (accion == null || estaTerminada()){
+        if (accion == null || estaTerminada()) {
             return false;
         }
-        if (accion.equals("W") || accion.equals("A") || accion.equals("S") || accion.equals("D") ){
+        int filaDest = personaje.getFila();
+        int colDest = personaje.getColumna();
+
+        if (accion.equals("W")) {
+            filaDest--;
+        } else if (accion.equals("A")) {
+            colDest--;
+        } else if (accion.equals("S")) {
+            filaDest++;
+        } else if (accion.equals("D")) {
+            colDest++;
+        } else {
+            return false;
+        }
+
+        if (!contiene(filaDest, colDest)){
+            return false;
+        }
+
+        String casillaDest = obtenerCasilla(filaDest , colDest);
+
+        if (casillaDest.equals(Const.LIBRE)) {
+            modificarCasilla(personaje.getFila(), personaje.getColumna(), Const.LIBRE);
+            modificarCasilla(filaDest, colDest, Const.JUGADOR);
+            personaje.setFila(filaDest);
+            personaje.setColumna(colDest);
+            return true;
+        }
+
+        if (casillaDest.equals(Const.PIEDRA)){
+            int filaPiedra = filaDest + (filaDest - personaje.getFila());
+            int colPiedra = colDest + (colDest - personaje.getColumna());
+
+            if (!contiene(filaPiedra , colPiedra)){
+                return false;
+            }
+
+            String casillaPiedra = obtenerCasilla(filaPiedra , colPiedra);
+
+            if (casillaPiedra.equals(Const.LIBRE)) {
+                modificarCasilla(filaPiedra, colPiedra, Const.PIEDRA);
+            } else if (casillaPiedra.equals(Const.DESTINO)) {
+                modificarCasilla(filaPiedra, colPiedra, Const.COLOCADA);
+            } else {
+                return false;
+            }
+            modificarCasilla(personaje.getFila(), personaje.getColumna(), Const.LIBRE);
+            modificarCasilla(filaDest, colDest, Const.JUGADOR);
+            personaje.setFila(filaDest);
+            personaje.setColumna(colDest);
             return true;
         }
         return false;
     }
-
     public void mostrarMapa() {
         GUI.nuevaLinea();
         for (int i = 0; i < getFilas(); i++) {
@@ -147,12 +200,12 @@ public class Nivel {
     }
 
     public void gestionarAccion(String accion) {
-        if (accion.equals("0")){
+        if (accion == null || estaTerminada() || accion.equals("0")) {
             return;
         }
         if (accion.equals("W") || accion.equals("D") || accion.equals("A") || accion.equals("S")){
             if (mover(accion)){
-                GUI.mostrarMensaje("Posicion:" + personaje.getFila() + " , " + personaje.getColumna());
+                GUI.mostrarMensaje("Posicion: (fila) "+ personaje.getFila() + " , (columna) " + personaje.getColumna());
             }
         }else {
             GUI.mostrarMensaje("Invalido");
@@ -184,9 +237,9 @@ public class Nivel {
     }
 
     public void siguienteNivel() {
-        int siguiente = numNivel+1;
+        int siguiente = numNivel + 1;
         if ( siguiente > Util.getTotalNiveles() ){
-            siguiente = 1;
+            siguiente = 0;
         }
         Nivel generado = Util.generarNivel(siguiente);
         this.titulo = generado.titulo;

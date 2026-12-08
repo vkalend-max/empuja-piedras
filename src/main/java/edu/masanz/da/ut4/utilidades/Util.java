@@ -5,19 +5,57 @@ import edu.masanz.da.ut4.modelo.Nivel;
 import edu.masanz.da.ut4.vista.consola.GUI;
 
 public class Util {
-
     public static Nivel generarNivel(int n) {
-        if (n < 0 || n >= getTotalNiveles()){
+        if (n < 0){
             return null;
         }
-        String[] bloques = Const.NIVELES.split("\n\n");
-        String[] lineas = bloques[n].split("\n", 2);
-        String titulo = lineas[0];
-        String texto = lineas[1];
-        return new Nivel(titulo, texto, n);
+        Nivel nivel = null;
+        int idxDesde = 0;
+        int idxHasta = Const.NIVELES.length();
+        String txtBloque = "";
+        if (n == 0) {
+            idxHasta = Const.NIVELES.indexOf("---");
+            if (idxHasta == -1) {
+                idxHasta = Const.NIVELES.length();
+            }
+            txtBloque = Const.NIVELES.substring(idxDesde, idxHasta);
+            String titulo = txtBloque.substring(0, txtBloque.indexOf('\n'));
+            String txtNivel = txtBloque.substring(txtBloque.indexOf('\n') + 1);
+            nivel = new Nivel(titulo, txtNivel, n);
+        } else {
+            idxDesde = Const.NIVELES.indexOf("---");
+            idxHasta = Const.NIVELES.indexOf("---", idxDesde + 3);
+            int cont = 1;
+            while (cont < n) {
+                if (idxHasta == -1) {
+                    return null;
+                }
+                idxDesde = idxHasta;
+                idxHasta = Const.NIVELES.indexOf("---", idxDesde + 3);
+                cont++;
+            }
+            if (idxHasta == -1) {
+                idxHasta = Const.NIVELES.length();
+            }
+            txtBloque = Const.NIVELES.substring(idxDesde + 4, idxHasta);
+            String titulo = txtBloque.substring(0, txtBloque.indexOf('\n'));
+            String txtNivel = txtBloque.substring(txtBloque.indexOf('\n') + 1);
+            nivel = new Nivel(titulo, txtNivel, n);
+        }
+        return nivel;
     }
 
     public static int getTotalNiveles() {
-        return Const.NIVELES.split("\n\n").length;
+        int numNiveles = 0;
+        if (Const.NIVELES.isBlank()) {return 0;}
+        int idxSeparador = Const.NIVELES.indexOf("---");
+        if (idxSeparador == -1){return 1;}
+        numNiveles = 1;
+        while (idxSeparador != -1) {
+            idxSeparador = Const.NIVELES.indexOf("---"
+                    , idxSeparador + 3);
+            numNiveles++;
+        }
+        return numNiveles;
     }
 }
