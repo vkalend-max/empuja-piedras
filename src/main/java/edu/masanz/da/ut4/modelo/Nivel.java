@@ -104,7 +104,8 @@ public class Nivel {
     }
 
     public boolean contiene(int fila, int columna) {
-        return fila >= 0 && columna >= 0
+        return fila >= 0
+                && columna >= 0
                 && fila < getFilas()
                 && columna < getColumnas();
     }
@@ -225,23 +226,30 @@ public class Nivel {
     }
 
     public void reiniciar() {
-        nivelActual = nivelInicial;
-        int filaInicial = 0;
-        int columnaInicial = 0;
+//        nivelActual = nivelInicial;
+//        int filaInicial = 0;
+//        int columnaInicial = 0;
+//
+//        for (int i = 0; i < nivelActual.length(); i++) {
+//            if (nivelActual.charAt(i) == '\n'){
+//                filaInicial++;
+//                columnaInicial = 0;
+//            }else{
+//                if (nivelActual.charAt(i) == 'J'){
+//                    personaje.setColumna(columnaInicial);
+//                    personaje.setFila(filaInicial);
+//                    return;
+//                }
+//                columnaInicial++;
+//            }
+//        }
 
-        for (int i = 0; i < nivelActual.length(); i++) {
-            if (nivelActual.charAt(i) == '\n'){
-                filaInicial++;
-                columnaInicial = 0;
-            }else{
-                if (nivelActual.charAt(i) == 'J'){
-                    personaje.setColumna(columnaInicial);
-                    personaje.setFila(filaInicial);
-                    return;
-                }
-                columnaInicial++;
-            }
-        }
+        Nivel nivel = Util.generarNivel(numNivel + 1);
+        nivelInicial = nivel.getNivelInicial();
+        titulo = nivel.getTitulo();
+        numNivel = nivel.getNumNivel();
+        nivelActual  = nivelInicial;
+        personaje = buscarPersonaje();
     }
 
     public void siguienteNivel() {
