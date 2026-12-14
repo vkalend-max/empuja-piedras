@@ -58,16 +58,29 @@ public class Util {
     }
 
     public static int getTotalNiveles() {
+//        int numNiveles = 0;
+//        if (Const.NIVELES.isBlank()) {return 0;}
+//        int idxSeparador = Const.NIVELES.indexOf("---");
+//        if (idxSeparador == -1){return 1;}
+//        numNiveles = 1;
+//        while (idxSeparador != -1) {
+//            idxSeparador = Const.NIVELES.indexOf("---"
+//                    , idxSeparador + 3);
+//            numNiveles++;
+//        }
+//        return numNiveles;
+//    }
         int numNiveles = 0;
-        if (Const.NIVELES.isBlank()) {return 0;}
-        int idxSeparador = Const.NIVELES.indexOf("---");
-        if (idxSeparador == -1){return 1;}
-        numNiveles = 1;
-        while (idxSeparador != -1) {
-            idxSeparador = Const.NIVELES.indexOf("---"
-                    , idxSeparador + 3);
+        int startIn = 0;
+        int endIn = Const.NIVELES.indexOf("---\n");
+        boolean masNiveles = true;
+        while(masNiveles) {
+            startIn = endIn +4;
+            endIn = Const.NIVELES.indexOf("---\n", startIn);
+            if(endIn == -1){
+                masNiveles = false;
+            }
             numNiveles++;
         }
         return numNiveles;
-    }
 }
