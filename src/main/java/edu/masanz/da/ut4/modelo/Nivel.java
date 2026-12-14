@@ -100,7 +100,8 @@ public class Nivel {
 
     public boolean contiene(int fila, int columna) {
         return fila >= 0 && columna >= 0
-                && fila < getFilas() && columna < getColumnas();
+                && fila < getFilas()
+                && columna < getColumnas();
     }
 
     public int getFilas() {
@@ -117,7 +118,9 @@ public class Nivel {
         int columna = 0;
         for (int i = 0; i < nivelActual.length(); i++) {
             if (nivelActual.charAt(i) ==  '\n'){
-            columna++;}
+                break;
+            }
+            columna++;
         }
         return columna;
     }
