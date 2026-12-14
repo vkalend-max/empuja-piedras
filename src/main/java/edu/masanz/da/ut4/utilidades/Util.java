@@ -74,13 +74,14 @@ public class Util {
         int startIn = 0;
         int endIn = Const.NIVELES.indexOf("---\n");
         boolean masNiveles = true;
-        while(masNiveles) {
-            startIn = endIn +4;
+        while (masNiveles) {
+            startIn = endIn + 4;
             endIn = Const.NIVELES.indexOf("---\n", startIn);
-            if(endIn == -1){
+            if (endIn == -1) {
                 masNiveles = false;
             }
             numNiveles++;
         }
         return numNiveles;
+    }
 }
