@@ -12,13 +12,15 @@ public class MainConsola {
         GUI.mostrarMenu();
         nivel.mostrarMapa();
         GUI.nuevaLinea();
-        while (!nivel.estaTerminada()){
+        boolean salir = false;
+        while (!nivel.estaTerminada() && !salir){
             String accion = GUI.pedirAccion();
             if (accion.equals("0")){
-                break;
+                salir = true;
+            }else {
+                nivel.gestionarAccion(accion);
+                nivel.mostrarMapa();
             }
-            nivel.gestionarAccion(accion);
-            nivel.mostrarMapa();
         }
     }
 }
