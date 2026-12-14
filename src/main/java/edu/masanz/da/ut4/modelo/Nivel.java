@@ -49,24 +49,26 @@ public class Nivel {
                 columnaActual = 0;
             }else {
                 if (filaActual == fila  && columnaActual == columna) {
-                    if (nivelActual.charAt(i) == 'J') {
-                        return "J";
-                    }
-                    if (nivelActual.charAt(i) == 'D') {
-                        return "D";
-                    }
-                    if (nivelActual.charAt(i) == 'P') {
-                        return "P";
-                    }
-                    if (nivelActual.charAt(i) == '*') {
-                        return "*";
-                    }
-                    if (nivelActual.charAt(i) == '+') {
-                        return "+";
-                    }
-                    if (nivelActual.charAt(i) == '.'){
-                        return ".";
-                    }
+//                    return String.valueOf(nivelActual.charAt(i));
+                    return nivelActual.charAt(i) + "";
+//                    if (nivelActual.charAt(i) == 'J') {
+//                        return "J";
+//                    }
+//                    if (nivelActual.charAt(i) == 'D') {
+//                        return "D";
+//                    }
+//                    if (nivelActual.charAt(i) == 'P') {
+//                        return "P";
+//                    }
+//                    if (nivelActual.charAt(i) == '*') {
+//                        return "*";
+//                    }
+//                    if (nivelActual.charAt(i) == '+') {
+//                        return "+";
+//                    }
+//                    if (nivelActual.charAt(i) == '.'){
+//                        return ".";
+//                    }
                 }
                 columnaActual++;
             }
@@ -75,26 +77,30 @@ public class Nivel {
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
-        if (contiene(fila, columna) && casilla != null && casilla.length() == 1 ) {
-            int filaActual = 0;
-            int columnaActual = 0;
-            String nuevaNivel = "";
-
-            for (int i = 0; i < nivelActual.length(); i++) {
-                if (nivelActual.charAt(i) == '\n'){
-                    filaActual++;
-                    columnaActual = 0;
-                    nuevaNivel += "\n";
-                }else {
-                    if (filaActual == fila && columnaActual == columna){
-                        nuevaNivel += casilla;
-                    }else {
-                        nuevaNivel += nivelActual.charAt(i);
-                    }
-                    columnaActual++;
-                }
-            }
-            nivelActual = nuevaNivel;
+//        if (contiene(fila, columna) && casilla != null && casilla.length() == 1 ) {
+//            int filaActual = 0;
+//            int columnaActual = 0;
+//            String nuevaNivel = "";
+//
+//            for (int i = 0; i < nivelActual.length(); i++) {
+//                if (nivelActual.charAt(i) == '\n'){
+//                    filaActual++;
+//                    columnaActual = 0;
+//                    nuevaNivel += "\n";
+//                }else {
+//                    if (filaActual == fila && columnaActual == columna){
+//                        nuevaNivel += casilla;
+//                    }else {
+//                        nuevaNivel += nivelActual.charAt(i);
+//                    }
+//                    columnaActual++;
+//                }
+//            }
+//            nivelActual = nuevaNivel;
+//        }
+        if (contiene(fila, columna)) {
+            int posicion = fila * (getColumnas() + 1) + columna;
+            nivelActual = nivelActual.substring(0, posicion) + casilla + nivelActual.substring(posicion + 1);
         }
     }
 
