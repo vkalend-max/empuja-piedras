@@ -29,8 +29,7 @@ public class Nivel {
             for (int j = 0; j < getColumnas(); j++) {
                 String casilla = obtenerCasilla(i , j);
                 if (casilla.equals("J")){
-                    Personaje p1 = new Personaje(i , j);
-                    return p1;
+                    return new Personaje(i , j);
                 }
             }
         }
